@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎡 Колесо разговорных тем · A2</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe29f 0%, #ffa99f 48%, #ff719a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .app {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 2.8rem;
+      padding: 2rem 2.2rem 2.2rem;
+      box-shadow: 0 30px 60px -15px rgba(120, 40, 80, 0.45),
+                  0 0 0 2px rgba(255, 255, 255, 0.9) inset;
+      border: 1px solid #fff;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 6px 10px rgba(255, 100, 100, 0.4));
+    }
+
+    .logo h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #6a1a4a;
+      line-height: 1.1;
+    }
+
+    .logo .sub {
+      font-size: 1rem;
+      color: #a05a7a;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .badge {
+      background: #fff0f5;
+      border: 2px solid #ffb8d0;
+      color: #8a2a5a;
+      padding: 0.65rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 0 #ffb8d0;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .wheel-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: sticky;
+      top: 1rem;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Само колесо — круг с градиентом */
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 0 12px #fff, 0 0 0 18px #ffb8d0, 0 20px 50px rgba(160, 40, 80, 0.4);
+      transition: transform 4.5s cubic-bezier(0.15, 0.75, 0.15, 1);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    /* SVG-слой с секторами и подписями — крутится вместе с колесом */
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 24px solid transparent;
+      border-right: 24px solid transparent;
+      border-top: 40px solid #ff3a7a;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.3));
+      z-index: 10;
+    }
+
+    .pointer::after {
+      content: '';
+      position: absolute;
+      top: -46px;
+      left: -13px;
+      width: 26px;
+      height: 26px;
+      background: #ff3a7a;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .spin-btn {
+      position: absolute;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5a7a, #ff9a5a);
+      border: 6px solid #fff;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 8px 0 #b82a5a, 0 12px 24px rgba(0,0,0,0.3);
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 #b82a5a, 0 14px 28px rgba(0,0,0,0.35);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #b82a5a;
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .topic-side {
+      background: #fff;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 16px 40px -20px rgba(100, 30, 70, 0.35),
+                  inset 0 0 0 2px #ffe0e8;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topic-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #b08a9a;
+      gap: 1rem;
+    }
+
+    .topic-empty .big-emoji {
+      font-size: 5rem;
+      opacity: 0.6;
+    }
+
+    .topic-empty p {
+      font-size: 1.3rem;
+      font-weight: 600;
+      max-width: 340px;
+      line-height: 1.4;
+    }
+
+    .topic-content {
+      display: none;
+      flex-direction: column;
+      gap: 1.2rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .topic-content.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topic-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .topic-emoji {
+      font-size: 3.2rem;
+    }
+
+    .topic-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #5a1a4a;
+    }
+
+    .topic-desc {
+      font-size: 1.05rem;
+      color: #8a5a7a;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c06a9a;
+      font-weight: 800;
+      margin-top: 0.4rem;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: #fff5f8;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #ffe0ea;
+    }
+
+    .question-item {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #5a1a4a;
+      line-height: 1.4;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .question-item .q-mark {
+      color: #ff5a7a;
+      font-weight: 800;
+    }
+
+    .phrases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      overflow-y: auto;
+      max-height: 260px;
+      padding-right: 0.3rem;
+    }
+
+    .phrase-item {
+      background: #fff;
+      border: 1.5px solid #ffe0ea;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .phrase-en {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #5a1a4a;
+    }
+
+    .phrase-ru {
+      font-size: 0.9rem;
+      color: #a07a8a;
+      font-weight: 500;
+    }
+
+    .tip-box {
+      margin-top: 0.4rem;
+      background: #fff8e0;
+      border-left: 4px solid #ffd966;
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.95rem;
+      color: #7a5a2a;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1000px) {
+      .main { grid-template-columns: 1fr; }
+      .wheel-wrapper { width: 380px; height: 380px; }
+      .wheel-side { position: static; }
+    }
+
+    @media (max-width: 500px) {
+      .wheel-wrapper { width: 320px; height: 320px; }
+      .spin-btn { width: 92px; height: 92px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">
+      <span class="logo-icon">🎡</span>
+      <div>
+        <h1>Колесо разговорных тем</h1>
+        <div class="sub">A2 · 14 тем · вопросы + фразы</div>
+      </div>
+    </div>
+    <div class="badge">🗣️ Крути и говори</div>
+  </div>
+
+  <div class="main">
+    <div class="wheel-side">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <!-- SVG сгенерируется скриптом -->
+          <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 460 460"></svg>
+        </div>
+        <button class="spin-btn" id="spinBtn">Крутить</button>
+      </div>
+    </div>
+
+    <div class="topic-side">
+      <div class="topic-empty" id="topicEmpty">
+        <div class="big-emoji">🎯</div>
+        <p>Нажми «Крутить», чтобы выпала тема для разговора</p>
+      </div>
+
+      <div class="topic-content" id="topicContent">
+        <div class="topic-header">
+          <span class="topic-emoji" id="topicEmoji"></span>
+          <div>
+            <div class="topic-title" id="topicTitle"></div>
+            <div class="topic-desc" id="topicDesc"></div>
+          </div>
+        </div>
+
+        <div class="section-title">❓ Вопросы для разговора</div>
+        <div class="questions-list" id="questionsList"></div>
+
+        <div class="section-title">💬 Полезные слова и фразы</div>
+        <div class="phrases-list" id="phrasesList"></div>
+
+        <div class="tip-box">
+          <strong>💡 Подсказка:</strong> ответь на 2–3 вопроса из списка, используя фразы ниже.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const topics = [
+    { emoji: "☀️", title: "Weather", desc: "Погода и времена года",
+      questions: ["What's the weather like today?","What is your favourite season? Why?","What do you usually do when it's rainy?"],
+      phrases: [
+        {en:"It's sunny / rainy / windy / cloudy.", ru:"Солнечно / дождливо / ветрено / облачно."},
+        {en:"It's freezing cold / boiling hot.", ru:"Очень холодно / очень жарко."},
+        {en:"My favourite season is…", ru:"Моё любимое время года — …"}
+      ]
+    },
+    { emoji: "👫", title: "Friends", desc: "Друзья и дружба",
+      questions: ["Who is your best friend?","What do you usually do together?","What makes a good friend?"],
+      phrases: [
+        {en:"My best friend is…", ru:"Мой лучший друг — …"},
+        {en:"We have known each other for…", ru:"Мы знакомы уже…"},
+        {en:"A good friend should be kind and honest.", ru:"Хороший друг должен быть добрым и честным."}
+      ]
+    },
+    { emoji: "🌐", title: "Internet", desc: "Интернет и соцсети",
+      questions: ["How much time do you spend online?","What do you do on the Internet?","Is the Internet dangerous? Why?"],
+      phrases: [
+        {en:"I use the Internet every day.", ru:"Я пользуюсь интернетом каждый день."},
+        {en:"It helps me with my studies.", ru:"Это помогает мне с учёбой."},
+        {en:"I spend about two hours online.", ru:"Я провожу в сети около двух часов."}
+      ]
+    },
+    { emoji: "🎬", title: "Films", desc: "Фильмы и кино",
+      questions: ["What kind of films do you like?","What is your favourite film?","Cinema or home?"],
+      phrases: [
+        {en:"I like comedies / action films.", ru:"Я люблю комедии / боевики."},
+        {en:"My favourite film is…", ru:"Мой любимый фильм — …"},
+        {en:"It's about…", ru:"Он о…"}
+      ]
+    },
+    { emoji: "🍕", title: "Food", desc: "Еда и любимые блюда",
+      questions: ["What is your favourite food?","What do you have for breakfast?","Can you cook?"],
+      phrases: [
+        {en:"My favourite food is…", ru:"Моя любимая еда — …"},
+        {en:"I like pizza / pasta / sushi.", ru:"Я люблю пиццу / пасту / суши."},
+        {en:"I can cook simple dishes.", ru:"Я умею готовить простые блюда."}
+      ]
+    },
+    { emoji: "🏫", title: "College", desc: "Колледж и учёба",
+      questions: ["Favourite subject?","Why this college?","What do you do after classes?"],
+      phrases: [
+        {en:"My favourite subject is…", ru:"Мой любимый предмет — …"},
+        {en:"I study at college.", ru:"Я учусь в колледже."},
+        {en:"After classes I usually…", ru:"После занятий я обычно…"}
+      ]
+    },
+    { emoji: "✈️", title: "Travelling", desc: "Путешествия",
+      questions: ["Do you like travelling?","Where would you like to go?","Best way to travel?"],
+      phrases: [
+        {en:"I like travelling by plane.", ru:"Я люблю путешествовать на самолёте."},
+        {en:"I want to visit…", ru:"Я хочу посетить…"},
+        {en:"It's exciting and fun.", ru:"Это волнительно и весело."}
+      ]
+    },
+    { emoji: "🐾", title: "Animals", desc: "Животные и питомцы",
+      questions: ["Do you have a pet?","Favourite animal?","Do you like zoos?"],
+      phrases: [
+        {en:"I have a cat / dog.", ru:"У меня есть кошка / собака."},
+        {en:"It's cute and funny.", ru:"Он милый и смешной."},
+        {en:"Animals are our friends.", ru:"Животные — наши друзья."}
+      ]
+    },
+    { emoji: "🎵", title: "Music", desc: "Музыка",
+      questions: ["What music do you like?","Favourite singer or band?","When do you listen?"],
+      phrases: [
+        {en:"I like pop / rock music.", ru:"Я люблю поп / рок музыку."},
+        {en:"My favourite singer is…", ru:"Мой любимый певец — …"},
+        {en:"It helps me relax.", ru:"Это помогает мне расслабиться."}
+      ]
+    },
+    { emoji: "⚽", title: "Sport", desc: "Спорт",
+      questions: ["Do you like sport?","What sport do you do?","Why is sport important?"],
+      phrases: [
+        {en:"I like playing football.", ru:"Я люблю играть в футбол."},
+        {en:"I go to the gym twice a week.", ru:"Я хожу в зал два раза в неделю."},
+        {en:"Sport makes me feel strong.", ru:"Спорт делает меня сильной."}
+      ]
+    },
+    { emoji: "📱", title: "Technology", desc: "Технологии",
+      questions: ["What gadgets do you use?","How do you use your phone?","Can you live without it?"],
+      phrases: [
+        {en:"I use my phone for everything.", ru:"Я использую телефон для всего."},
+        {en:"Technology makes life easier.", ru:"Технологии делают жизнь проще."},
+        {en:"I use apps for studying.", ru:"Я использую приложения для учёбы."}
+      ]
+    },
+    { emoji: "💼", title: "Future job", desc: "Планы на будущее",
+      questions: ["What do you want to be?","Why this profession?","What skills do you need?"],
+      phrases: [
+        {en:"I want to be a…", ru:"Я хочу стать…"},
+        {en:"I think this job is interesting.", ru:"Я думаю, эта работа интересная."},
+        {en:"I will study hard.", ru:"Я буду усердно учиться."}
+      ]
+    },
+    { emoji: "🎨", title: "Free time", desc: "Свободное время",
+      questions: ["What do you do in your free time?","Do you have a hobby?","Alone or with friends?"],
+      phrases: [
+        {en:"In my free time I usually…", ru:"В свободное время я обычно…"},
+        {en:"My hobby is…", ru:"Моё хобби — …"},
+        {en:"It's fun and relaxing.", ru:"Это весело и расслабляет."}
+      ]
+    },
+    { emoji: "🏠", title: "Family", desc: "Семья и домашние дела",
+      questions: ["How big is your family?","What do you do together?","Do you help at home?"],
+      phrases: [
+        {en:"My family is small / big.", ru:"Моя семья маленькая / большая."},
+        {en:"I live with my parents.", ru:"Я живу с родителями."},
+        {en:"We often have dinner together.", ru:"Мы часто ужинаем вместе."}
+      ]
+    }
+  ];
+
+  const wheel = document.getElementById('wheel');
+  const wheelSvg = document.getElementById('wheelSvg');
+  const spinBtn = document.getElementById('spinBtn');
+  const topicEmpty = document.getElementById('topicEmpty');
+  const topicContent = document.getElementById('topicContent');
+  const topicEmoji = document.getElementById('topicEmoji');
+  const topicTitle = document.getElementById('topicTitle');
+  const topicDesc = document.getElementById('topicDesc');
+  const questionsList = document.getElementById('questionsList');
+  const phrasesList = document.getElementById('phrasesList');
+
+  let currentRotation = 0;
+  let spinning = false;
+  const segmentAngle = 360 / topics.length;
+  const center = 230;
+  const radius = 210;
+
+  // Красивые пастельные цвета для секторов
+  const colors = [
+    "#ff9a9e", "#fad0c4", "#ffd1ff", "#a1c4fd", "#c2e9fb",
+    "#d4fc79", "#96e6a1", "#fbc2eb", "#ffecd2", "#fcb69f",
+    "#a6c1ee", "#fbc2eb", "#c2e9fb", "#d4fc79"
+  ];
+
+  function polarToCartesian(cx, cy, r, angleDeg) {
+    const rad = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function buildWheel() {
+    let html = '';
+    topics.forEach((topic, i) => {
+      const startAngle = i * segmentAngle;
+      const endAngle = (i + 1) * segmentAngle;
+      const midAngle = startAngle + segmentAngle / 2;
+
+      const p1 = polarToCartesian(center, center, radius, startAngle);
+      const p2 = polarToCartesian(center, center, radius, endAngle);
+      const pInner = polarToCartesian(center, center, 50, startAngle);
+      const pInner2 = polarToCartesian(center, center, 50, endAngle);
+
+      const largeArc = segmentAngle > 180 ? 1 : 0;
+
+      // Путь сектора: от центра (внутренний радиус 50) до внешнего
+      const d = `M ${pInner.x} ${pInner.y} L ${p1.x} ${p1.y} A ${radius} ${radius} 0 ${largeArc} 1 ${p2.x} ${p2.y} L ${pInner2.x} ${pInner2.y} Z`;
+
+      html += `<path d="${d}" fill="${colors[i % colors.length]}" stroke="#fff" stroke-width="2"/>`;
+
+      // Текст: размещаем по центру сектора на радиусе ~140, поворачиваем по направлению сектора
+      const textR = 145;
+      const textPos = polarToCartesian(center, center, textR, midAngle);
+      // Угол поворота: если сектор в левой половине, текст разворачиваем на 180
+      let rot = midAngle;
+      if (midAngle > 90 && midAngle < 270) {
+        rot = midAngle + 180;
+      }
+
+      html += `<text x="${textPos.x}" y="${textPos.y}" fill="#5a1a3a" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot}, ${textPos.x}, ${textPos.y})" style="text-transform:uppercase;letter-spacing:0.3px;">${topic.title}</text>`;
+    });
+
+    // Внешний декоративный ободок
+    html += `<circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="#fff" stroke-width="8"/>`;
+    html += `<circle cx="${center}" cy="${center}" r="${radius + 4}" fill="none" stroke="#ffb8d0" stroke-width="4"/>`;
+
+    wheelSvg.innerHTML = html;
+  }
+
+  function spinWheel() {
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+
+    const extraTurns = 5 + Math.floor(Math.random() * 4);
+    const randomOffset = Math.floor(Math.random() * 360);
+    const totalRotation = currentRotation + extraTurns * 360 + randomOffset;
+
+    wheel.style.transform = `rotate(${totalRotation}deg)`;
+    currentRotation = totalRotation;
+
+    setTimeout(() => {
+      spinning = false;
+      spinBtn.disabled = false;
+
+      const normalized = ((currentRotation % 360) + 360) % 360;
+      const pointerAngle = (360 - normalized) % 360;
+      const segIndex = Math.floor(pointerAngle / segmentAngle) % topics.length;
+
+      showTopic(segIndex);
+    }, 4650);
+  }
+
+  function showTopic(index) {
+    const topic = topics[index];
+    topicEmpty.style.display = 'none';
+    topicContent.classList.add('show');
+
+    topicEmoji.textContent = topic.emoji;
+    topicTitle.textContent = topic.title;
+    topicDesc.textContent = topic.desc;
+
+    questionsList.innerHTML = '';
+    topic.questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'question-item';
+      div.innerHTML = `<span class="q-mark">?</span> ${q}`;
+      questionsList.appendChild(div);
+    });
+
+    phrasesList.innerHTML = '';
+    topic.phrases.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'phrase-item';
+      div.innerHTML = `<div class="phrase-en">${p.en}</div><div class="phrase-ru">${p.ru}</div>`;
+      phrasesList.appendChild(div);
+    });
+  }
+
+  buildWheel();
+  spinBtn.addEventListener('click', spinWheel);
+</script>
+</body>
+</html>
