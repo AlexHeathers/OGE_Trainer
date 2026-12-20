@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔄 Passive Voice · тренажёр</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .app {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7),
+                  0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      border: 1px solid rgba(140, 220, 255, 0.2);
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      font-size: 2.4rem;
+      filter: drop-shadow(0 6px 10px rgba(0, 200, 255, 0.4));
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #e0f7ff;
+      text-shadow: 0 4px 14px rgba(0, 100, 150, 0.6);
+      letter-spacing: -0.02em;
+    }
+
+    .logo .sub {
+      font-size: 0.9rem;
+      color: #7ac8e0;
+      font-weight: 400;
+      margin-top: 0.15rem;
+    }
+
+    .score-badge {
+      background: #e0f7ff;
+      padding: 0.6rem 1.6rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0a3a4a;
+      box-shadow: 0 6px 0 #6ab8d0, 0 8px 16px rgba(0, 0, 0, 0.3);
+      border: 1px solid #a0e0f0;
+    }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(140, 220, 255, 0.25);
+      color: #b0e0f0;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .tab-btn:hover {
+      background: rgba(100, 200, 240, 0.15);
+      border-color: #7ac8e0;
+    }
+
+    .tab-btn.active {
+      background: #3a9ab8;
+      border-color: #a0e8ff;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(100, 220, 255, 0.4);
+    }
+
+    /* tab content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* THEORY */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .theory-card {
+      background: rgba(20, 50, 65, 0.5);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(140, 220, 255, 0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .theory-card h2 {
+      font-size: 1.2rem;
+      color: #a0e8ff;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .formula {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      margin: 0.6rem 0;
+      border-left: 4px solid #7ac8e0;
+      font-size: 0.95rem;
+      color: #e0f7ff;
+      line-height: 1.5;
+    }
+
+    .formula .hl {
+      color: #a0e8ff;
+      font-weight: 700;
+    }
+
+    .formula .en {
+      color: #d0f0ff;
+      font-weight: 600;
+    }
+
+    .theory-card p {
+      font-size: 0.9rem;
+      color: #b8dce8;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .example-box {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.9rem;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      color: #c8e8f0;
+      border-left: 3px solid #5ab8d0;
+    }
+
+    .example-box .from {
+      color: #8ab8c8;
+      text-decoration: line-through;
+      font-size: 0.82rem;
+    }
+
+    .example-box .to {
+      color: #a0e8ff;
+      font-weight: 600;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(140, 220, 255, 0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: rgba(60, 140, 170, 0.4);
+      color: #e0f7ff;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #5ab8d0;
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      color: #c8e8f0;
+      border-bottom: 1px solid rgba(140, 220, 255, 0.1);
+    }
+
+    tr:hover td {
+      background: rgba(100, 200, 240, 0.08);
+    }
+
+    td .passive {
+      color: #a0e8ff;
+      font-weight: 600;
+    }
+
+    /* QUIZ */
+    .quiz-area {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .question-card {
+      background: rgba(20, 50, 65, 0.5);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(140, 220, 255, 0.2);
+      backdrop-filter: blur(6px);
+      margin-bottom: 1.5rem;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .q-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7ac8e0;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .q-sentence {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #e0f7ff;
+      line-height: 1.4;
+      margin-bottom: 1.2rem;
+    }
+
+    .q-sentence .blank {
+      color: #ffd966;
+      border-bottom: 3px dashed #ffd966;
+      padding: 0 0.2rem;
+    }
+
+    .q-hint {
+      font-size: 0.85rem;
+      color: #8ab8c8;
+      margin-bottom: 0.8rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .option-btn {
+      background: rgba(30, 70, 90, 0.7);
+      border: 1.5px solid #4a8aa8;
+      color: #d0f0ff;
+      padding: 0.9rem 1rem;
+      border-radius: 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      box-shadow: 0 4px 0 #0a2a38;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #2a6a88;
+      border-color: #a0e8ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #0a2a38;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0a2a38;
+    }
+
+    .option-btn.correct {
+      background: #3a9a6a;
+      border-color: #a0ffc0;
+      color: #fff;
+      box-shadow: 0 0 16px #6f9;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .option-btn.wrong {
+      background: #b35e5e;
+      border-color: #ffb0b0;
+      color: #fff0f0;
+      box-shadow: 0 4px 0 #5e1e1e;
+      pointer-events: none;
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .feedback {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      min-height: 1.8rem;
+      margin-top: 1rem;
+      color: #e0f7ff;
+    }
+
+    .feedback.correct {
+      color: #a0ffc0;
+    }
+
+    .feedback.wrong {
+      color: #ffb0b0;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .next-btn, .reset-btn {
+      border: 1.5px solid #7ac8e0;
+      color: #e0f7ff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 5px 0 #0a2a38;
+    }
+
+    .next-btn {
+      background: #2a7a98;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .next-btn:hover, .reset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #0a2a38;
+      background: #3a8aa8;
+    }
+
+    .next-btn:active, .reset-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0a2a38;
+    }
+
+    .next-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .progress-info {
+      font-size: 0.95rem;
+      color: #8ab8c8;
+      font-weight: 500;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .result-emoji {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #e0f7ff;
+      margin-bottom: 0.6rem;
+    }
+
+    .result-score {
+      font-size: 1.4rem;
+      color: #b8dce8;
+    }
+
+    .result-score span {
+      font-weight: 800;
+      color: #a0e8ff;
+    }
+
+    @media (max-width: 800px) {
+      .theory-grid {
+        grid-template-columns: 1fr;
+      }
+      .options {
+        grid-template-columns: 1fr;
+      }
+      .app {
+        padding: 1.5rem;
+        border-radius: 2rem;
+      }
+      .logo h1 {
+        font-size: 1.5rem;
+      }
+      .q-sentence {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <span class="logo-icon">🔄</span>
+      <div>
+        <h1>Passive Voice</h1>
+        <div class="sub">теория · таблица времён · тренажёр</div>
+      </div>
+    </div>
+    <div class="score-badge" id="scoreBadge">0 / 12</div>
+  </div>
+
+  <!-- tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="theory">📖 Теория</button>
+    <button class="tab-btn" data-tab="table">📊 Таблица</button>
+    <button class="tab-btn" data-tab="quiz">🎯 Тренажёр</button>
+  </div>
+
+  <!-- THEORY -->
+  <div class="tab-content active" id="tab-theory">
+    <div class="theory-grid">
+      <div class="theory-card">
+        <h2>🧠 Что такое Passive Voice?</h2>
+        <p>В активном залоге подлежащее <strong>само выполняет действие</strong>. В пассивном — действие <strong>выполняется над подлежащим</strong>.</p>
+        <div class="example-box">
+          <div class="from">Active: People speak English all over the world.</div>
+          <div class="to">Passive: English is spoken all over the world.</div>
+        </div>
+        <p style="margin-top: 0.8rem;">Когда использовать пассив:</p>
+        <ul style="color: #b8dce8; font-size: 0.88rem; line-height: 1.7; padding-left: 1.2rem;">
+          <li>когда исполнитель неизвестен или неважен</li>
+          <li>когда хотим сделать акцент на действии</li>
+          <li>в официальных текстах, инструкциях, новостях</li>
+        </ul>
+      </div>
+
+      <div class="theory-card">
+        <h2>⚙️ Формула пассива</h2>
+        <div class="formula">
+          <span class="hl">be</span> (в нужном времени) + <span class="hl">V3</span> (past participle)
+        </div>
+        <p>То есть меняется только глагол <strong>be</strong>, а смысловой глагол всегда в третьей форме.</p>
+        <div class="example-box">
+          <div class="to">Present Simple: The letter <strong>is written</strong>.</div>
+          <div class="to">Past Simple: The letter <strong>was written</strong>.</div>
+          <div class="to">Future Simple: The letter <strong>will be written</strong>.</div>
+        </div>
+        <p style="margin-top: 0.8rem;">Если нужно указать исполнителя — используем <strong>by</strong>:</p>
+        <div class="example-box">
+          <div class="to">The book was written <strong>by</strong> Pushkin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="tab-content" id="tab-table">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Active</th>
+            <th>Passive</th>
+            <th>Пример</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Present Simple</td>
+            <td>V1 / V-s</td>
+            <td class="passive">am / is / are + V3</td>
+            <td>English <strong>is spoken</strong> here.</td>
+          </tr>
+          <tr>
+            <td>Past Simple</td>
+            <td>V2</td>
+            <td class="passive">was / were + V3</td>
+            <td>The house <strong>was built</strong> in 1990.</td>
+          </tr>
+          <tr>
+            <td>Future Simple</td>
+            <td>will + V1</td>
+            <td class="passive">will be + V3</td>
+            <td>The work <strong>will be done</strong> tomorrow.</td>
+          </tr>
+          <tr>
+            <td>Present Continuous</td>
+            <td>am / is / are + V-ing</td>
+            <td class="passive">am / is / are + being + V3</td>
+            <td>The room <strong>is being cleaned</strong> now.</td>
+          </tr>
+          <tr>
+            <td>Past Continuous</td>
+            <td>was / were + V-ing</td>
+            <td class="passive">was / were + being + V3</td>
+            <td>The bridge <strong>was being repaired</strong>.</td>
+          </tr>
+          <tr>
+            <td>Present Perfect</td>
+            <td>have / has + V3</td>
+            <td class="passive">have / has + been + V3</td>
+            <td>The letter <strong>has been sent</strong>.</td>
+          </tr>
+          <tr>
+            <td>Past Perfect</td>
+            <td>had + V3</td>
+            <td class="passive">had + been + V3</td>
+            <td>The car <strong>had been stolen</strong>.</td>
+          </tr>
+          <tr>
+            <td>Future Perfect</td>
+            <td>will have + V3</td>
+            <td class="passive">will have + been + V3</td>
+            <td>The project <strong>will have been finished</strong>.</td>
+          </tr>
+          <tr>
+            <td>Modal verbs</td>
+            <td>can / must + V1</td>
+            <td class="passive">can / must + be + V3</td>
+            <td>The rules <strong>must be followed</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-content" id="tab-quiz">
+    <div class="quiz-area">
+      <div class="question-card" id="questionCard">
+        <div class="q-label" id="qLabel">Вопрос 1 из 12</div>
+        <div class="q-sentence" id="qSentence"></div>
+        <div class="q-hint" id="qHint"></div>
+        <div class="options" id="optionsContainer"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button class="reset-btn" id="resetQuiz">⟳ Сначала</button>
+        <div class="progress-info" id="progressInfo">1 / 12</div>
+        <button class="next-btn" id="nextQuestion" disabled>Дальше →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- QUIZ DATA ----------
+  const quizData = [
+    {
+      sentence: "English ___ all over the world.",
+      hint: "Present Simple, глагол speak",
+      options: ["is spoken", "was spoken", "is speaking", "speaks"],
+      correct: "is spoken"
+    },
+    {
+      sentence: "The house ___ in 1990.",
+      hint: "Past Simple, глагол build",
+      options: ["is built", "was built", "was building", "built"],
+      correct: "was built"
+    },
+    {
+      sentence: "The work ___ tomorrow.",
+      hint: "Future Simple, глагол do",
+      options: ["is done", "was done", "will be done", "will do"],
+      correct: "will be done"
+    },
+    {
+      sentence: "The room ___ now.",
+      hint: "Present Continuous, глагол clean",
+      options: ["is cleaned", "is being cleaned", "was cleaned", "cleans"],
+      correct: "is being cleaned"
+    },
+    {
+      sentence: "The bridge ___ when we arrived.",
+      hint: "Past Continuous, глагол repair",
+      options: ["was repaired", "was being repaired", "is being repaired", "repaired"],
+      correct: "was being repaired"
+    },
+    {
+      sentence: "The letter ___ already.",
+      hint: "Present Perfect, глагол send",
+      options: ["is sent", "was sent", "has been sent", "has sent"],
+      correct: "has been sent"
+    },
+    {
+      sentence: "The car ___ before we noticed.",
+      hint: "Past Perfect, глагол steal",
+      options: ["was stolen", "had been stolen", "has been stolen", "stole"],
+      correct: "had been stolen"
+    },
+    {
+      sentence: "The project ___ by Friday.",
+      hint: "Future Perfect, глагол finish",
+      options: ["will be finished", "will have been finished", "is finished", "has been finished"],
+      correct: "will have been finished"
+    },
+    {
+      sentence: "The rules ___ by all students.",
+      hint: "Modal verb must, глагол follow",
+      options: ["must follow", "must be followed", "must been followed", "must following"],
+      correct: "must be followed"
+    },
+    {
+      sentence: "The book ___ by Pushkin.",
+      hint: "Past Simple, глагол write",
+      options: ["was written", "was wrote", "is written", "written"],
+      correct: "was written"
+    },
+    {
+      sentence: "These flowers ___ every day.",
+      hint: "Present Simple, глагол water",
+      options: ["are watered", "is watered", "were watered", "water"],
+      correct: "are watered"
+    },
+    {
+      sentence: "The song ___ by millions of people.",
+      hint: "Present Perfect, глагол sing",
+      options: ["has sung", "has been sung", "was sung", "is sung"],
+      correct: "has been sung"
+    }
+  ];
+
+  // ---------- DOM ----------
+  const scoreBadge = document.getElementById('scoreBadge');
+  const qLabel = document.getElementById('qLabel');
+  const qSentence = document.getElementById('qSentence');
+  const qHint = document.getElementById('qHint');
+  const optionsContainer = document.getElementById('optionsContainer');
+  const feedback = document.getElementById('feedback');
+  const progressInfo = document.getElementById('progressInfo');
+  const nextBtn = document.getElementById('nextQuestion');
+  const resetQuiz = document.getElementById('resetQuiz');
+  const questionCard = document.getElementById('questionCard');
+
+  // ---------- STATE ----------
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+  let finished = false;
+  const total = quizData.length;
+
+  // ---------- TABS ----------
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---------- QUIZ LOGIC ----------
+  function updateScore() {
+    scoreBadge.textContent = `${score} / ${total}`;
+  }
+
+  function renderQuestion() {
+    if (finished) {
+      renderResult();
+      return;
+    }
+
+    const q = quizData[currentIndex];
+    answered = false;
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    nextBtn.disabled = true;
+    nextBtn.textContent = currentIndex === total - 1 ? 'Результат →' : 'Дальше →';
+
+    qLabel.textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+    progressInfo.textContent = `${currentIndex + 1} / ${total}`;
+
+    // sentence with blank
+    qSentence.innerHTML = q.sentence.replace('___', '<span class="blank">___</span>');
+    qHint.textContent = `💡 ${q.hint}`;
+
+    // options
+    optionsContainer.innerHTML = '';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleAnswer(opt, btn));
+      optionsContainer.appendChild(btn);
+    });
+
+    questionCard.style.display = 'flex';
+  }
+
+  function handleAnswer(selected, clickedBtn) {
+    if (answered) return;
+    answered = true;
+
+    const q = quizData[currentIndex];
+    const isCorrect = selected === q.correct;
+
+    if (isCorrect) {
+      score++;
+      feedback.textContent = '✅ Верно!';
+      feedback.className = 'feedback correct';
+    } else {
+      feedback.textContent = `❌ Неверно. Правильно: ${q.correct}`;
+      feedback.className = 'feedback wrong';
+    }
+
+    const allBtns = optionsContainer.querySelectorAll('.option-btn');
+    allBtns.forEach(btn => {
+      btn.disabled = true;
+      if (btn.textContent === q.correct) {
+        btn.classList.add('correct');
+      } else if (btn === clickedBtn && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    updateScore();
+    nextBtn.disabled = false;
+  }
+
+  function goNext() {
+    if (!answered && !finished) return;
+
+    if (currentIndex < total - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      finished = true;
+      renderResult();
+    }
+  }
+
+  function renderResult() {
+    const percent = Math.round((score / total) * 100);
+    let emoji, title, msg;
+
+    if (score === total) {
+      emoji = '🏆';
+      title = 'Идеально!';
+      msg = 'Ты знаешь Passive Voice на отлично!';
+    } else if (score >= total * 0.75) {
+      emoji = '🌟';
+      title = 'Отличный результат!';
+      msg = 'Почти идеально, продолжай в том же духе.';
+    } else if (score >= total * 0.5) {
+      emoji = '📘';
+      title = 'Неплохо!';
+      msg = 'Есть над чем поработать — вернись к таблице.';
+    } else {
+      emoji = '📚';
+      title = 'Нужно повторить';
+      msg = 'Загляни в теорию и таблицу, потом попробуй снова.';
+    }
+
+    questionCard.style.display = 'block';
+    questionCard.innerHTML = `
+      <div class="result-screen">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-title">${title}</div>
+        <div class="result-score">Результат: <span>${score} / ${total}</span> (${percent}%)</div>
+        <div style="margin-top: 1rem; color: #b8dce8; font-size: 1rem;">${msg}</div>
+      </div>
+    `;
+
+    nextBtn.disabled = true;
+    nextBtn.textContent = 'Дальше →';
+    feedback.textContent = '';
+    progressInfo.textContent = `${total} / ${total}`;
+  }
+
+  function resetAll() {
+    currentIndex = 0;
+    score = 0;
+    answered = false;
+    finished = false;
+    updateScore();
+    questionCard.innerHTML = `
+      <div class="q-label" id="qLabel">Вопрос 1 из 12</div>
+      <div class="q-sentence" id="qSentence"></div>
+      <div class="q-hint" id="qHint"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedback"></div>
+    `;
+    // re-grab after innerHTML reset
+    location.reload(); // clean & simple
+  }
+
+  // ---------- EVENTS ----------
+  nextBtn.addEventListener('click', goNext);
+  resetQuiz.addEventListener('click', resetAll);
+
+  // ---------- INIT ----------
+  updateScore();
+  renderQuestion();
+</script>
+</body>
+</html>
