@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test for the 8th grade</title>
+<style>
+  :root{
+    --bg:#0f1220;
+    --card:rgba(255,255,255,.055);
+    --stroke:rgba(255,255,255,.12);
+    --txt:#eef2ff;
+    --muted:#a7b0cc;
+    --cyan:#5eead4;
+    --violet:#a78bfa;
+    --pink:#f9a8d4;
+    --green:#6ee7b7;
+    --red:#fda4af;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--txt);
+    overflow-x:hidden;min-height:100vh;
+    font-size:18px;line-height:1.55;
+  }
+  .bg{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 600px at 15% 10%, rgba(94,234,212,.12), transparent 60%),
+      radial-gradient(800px 600px at 85% 15%, rgba(167,139,250,.14), transparent 60%),
+      radial-gradient(900px 700px at 50% 100%, rgba(249,168,212,.10), transparent 60%),
+      var(--bg);
+  }
+  .orb{
+    position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;
+    animation:float 16s ease-in-out infinite;
+  }
+  .orb.a{width:340px;height:340px;background:#5eead4;top:-100px;left:-80px}
+  .orb.b{width:400px;height:400px;background:#a78bfa;bottom:-140px;right:-100px;animation-delay:-6s}
+  .orb.c{width:280px;height:280px;background:#f9a8d4;top:45%;left:58%;animation-delay:-10s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(24px,-30px) scale(1.06)}
+  }
+  .grid-lines{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(circle at 50% 40%,black,transparent 80%);
+  }
+
+  .wrap{max-width:1020px;margin:0 auto;padding:30px 20px 70px}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.4rem;
+  }
+  .logo .dot{
+    width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    box-shadow:0 0 22px rgba(94,234,212,.35);
+    display:grid;place-items:center;font-size:1.35rem;
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 16px rgba(94,234,212,.3)}
+    50%{box-shadow:0 0 30px rgba(167,139,250,.55)}
+  }
+  .badge{
+    font-size:.95rem;color:var(--muted);border:1px solid var(--stroke);
+    padding:8px 16px;border-radius:999px;background:var(--card);
+    backdrop-filter:blur(8px);
+  }
+
+  .progress-wrap{margin-bottom:24px}
+  .progress-top{display:flex;justify-content:space-between;font-size:1rem;color:var(--muted);margin-bottom:10px}
+  .progress-bar{
+    height:12px;border-radius:999px;background:rgba(255,255,255,.07);
+    overflow:hidden;border:1px solid var(--stroke);
+  }
+  .progress-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+    box-shadow:0 0 16px rgba(167,139,250,.45);
+    transition:width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .screen{display:none;animation:screenIn .45s ease both}
+  .screen.active{display:block}
+  @keyframes screenIn{
+    from{opacity:0;transform:translateY(16px) scale(.99)}
+    to{opacity:1;transform:none}
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--stroke);border-radius:26px;
+    padding:32px;backdrop-filter:blur(16px);
+    box-shadow:0 18px 50px rgba(0,0,0,.28);
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+    background:linear-gradient(135deg,rgba(94,234,212,.07),transparent 45%,rgba(249,168,212,.07));
+  }
+
+  .hero{text-align:center;padding:50px 30px}
+  .hero .stickers{
+    font-size:2.2rem;letter-spacing:.3em;margin-bottom:18px;
+    animation:bounce 3s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  .hero h1{
+    font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin-bottom:10px;font-weight:800;
+  }
+
+  .btn{
+    border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.1rem;
+    padding:17px 38px;border-radius:16px;color:#0b1220;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    box-shadow:0 10px 28px rgba(94,234,212,.25);
+    transition:transform .2s,box-shadow .2s;
+    margin-top:8px;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(167,139,250,.4)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{
+    background:transparent;color:var(--txt);border:1px solid var(--stroke);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.07);box-shadow:none}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+
+  .q-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .q-tag{
+    font-size:.85rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    padding:8px 14px;border-radius:10px;
+    background:rgba(94,234,212,.10);color:var(--cyan);
+    border:1px solid rgba(94,234,212,.25);
+  }
+  .q-tag.lex{background:rgba(249,168,212,.10);color:var(--pink);border-color:rgba(249,168,212,.25)}
+  .q-num{font-size:.95rem;color:var(--muted)}
+  .q-text{font-size:1.35rem;line-height:1.55;margin:8px 0 26px;font-weight:600}
+
+  .options{display:grid;gap:14px}
+  .opt{
+    text-align:left;cursor:pointer;font-family:inherit;font-size:1.08rem;
+    padding:18px 20px;border-radius:16px;color:var(--txt);
+    background:rgba(255,255,255,.04);border:1px solid var(--stroke);
+    transition:all .2s;display:flex;align-items:center;gap:14px;line-height:1.45;
+  }
+  .opt:hover:not(.locked){background:rgba(255,255,255,.09);transform:translateX(4px);border-color:rgba(94,234,212,.4)}
+  .opt .key{
+    width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+    font-size:.9rem;font-weight:800;background:rgba(255,255,255,.08);color:var(--muted);
+  }
+  .opt.locked{cursor:default}
+  .opt.correct{
+    background:rgba(110,231,183,.14);border-color:var(--green);
+    box-shadow:0 0 20px rgba(110,231,183,.25);
+    animation:pop .35s ease;
+  }
+  .opt.wrong{
+    background:rgba(253,164,175,.12);border-color:var(--red);
+    animation:shake .4s ease;
+  }
+  .opt.correct .key{background:var(--green);color:#04241a}
+  .opt.wrong .key{background:var(--red);color:#2a0710}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .feedback{
+    margin-top:20px;padding:16px 18px;border-radius:14px;font-size:1.02rem;line-height:1.55;
+    display:none;animation:screenIn .3s ease both;
+    border:1px solid var(--stroke);background:rgba(255,255,255,.05);
+  }
+  .feedback.show{display:block}
+  .feedback.ok{border-color:rgba(110,231,183,.4);background:rgba(110,231,183,.09)}
+  .feedback.no{border-color:rgba(253,164,175,.4);background:rgba(253,164,175,.08)}
+  .feedback b{color:var(--txt)}
+
+  .result{text-align:center;padding:40px 28px}
+  .result .stickers{font-size:2.4rem;margin-bottom:10px;letter-spacing:.2em}
+  .score-ring{
+    width:190px;height:190px;margin:0 auto 22px;border-radius:50%;
+    display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--cyan) 0deg, var(--violet) var(--deg,0deg), rgba(255,255,255,.08) var(--deg,0deg));
+    box-shadow:0 0 40px rgba(94,234,212,.22);
+  }
+  .score-ring::after{
+    content:"";position:absolute;inset:13px;border-radius:50%;
+    background:#101426;border:1px solid var(--stroke);
+  }
+  .score-ring span{position:relative;z-index:1;font-size:2.5rem;font-weight:900}
+  .score-ring small{position:relative;z-index:1;display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}
+  .stat{padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--stroke)}
+  .stat b{display:block;font-size:1.7rem;margin-bottom:4px}
+  .stat span{font-size:.9rem;color:var(--muted)}
+  .stat.g b{color:var(--green)}
+  .stat.r b{color:var(--red)}
+
+  .review{text-align:left;margin-top:28px}
+  .review h3{font-size:1.1rem;margin-bottom:16px;color:var(--muted);font-weight:600}
+  .review-item{
+    padding:16px 18px;border-radius:14px;margin-bottom:12px;
+    background:rgba(253,164,175,.07);border:1px solid rgba(253,164,175,.22);
+    font-size:1rem;line-height:1.55;animation:screenIn .4s ease both;
+  }
+  .review-item .q{font-weight:600;margin-bottom:8px;font-size:1.05rem}
+  .review-item .ans{color:var(--green);font-size:.98rem}
+  .review-item .your{color:var(--red);font-size:.98rem}
+
+  .perfect{
+    padding:22px;border-radius:16px;margin-top:16px;
+    background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.3);
+    color:var(--green);font-weight:600;font-size:1.1rem;
+  }
+
+  .confetti{
+    position:fixed;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:999;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+  @media (max-width:600px){
+    body{font-size:17px}
+    .card{padding:22px}
+    .hero{padding:36px 20px}
+    .q-text{font-size:1.18rem}
+    .opt{font-size:1.02rem;padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="grid-lines"></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="dot">📘</div>
+      <div>Spotlight 7</div>
+    </div>
+    <div class="badge" id="badge">12 modules · 48 questions</div>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none">
+    <div class="progress-top">
+      <span id="progressLabel">Question 1 / 48</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- START -->
+  <section class="screen active" id="screenStart">
+    <div class="card hero">
+      <div class="stickers">📚 ✏️ 🎧</div>
+      <h1>Test for the 8th grade</h1>
+      <button class="btn" id="startBtn">Start →</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screenQuiz">
+    <div class="card">
+      <div class="q-head">
+        <span class="q-tag" id="qTag">Grammar</span>
+        <span class="q-num" id="qNum">1 / 48</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="btn-row" id="nextRow" style="display:none">
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="screenResult">
+    <div class="card result">
+      <div class="stickers" id="resultStickers">🎯</div>
+      <div class="score-ring" id="scoreRing">
+        <span id="scoreText">0%</span>
+        <small id="scoreSub">result</small>
+      </div>
+      <h2 id="resultTitle" style="margin-bottom:8px;font-size:1.5rem"></h2>
+      <p id="resultMsg" style="color:var(--muted);max-width:560px;margin:0 auto;font-size:1.05rem"></p>
+
+      <div class="stat-grid">
+        <div class="stat g"><b id="statCorrect">0</b><span>correct</span></div>
+        <div class="stat r"><b id="statWrong">0</b><span>mistakes</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>total</span></div>
+      </div>
+
+      <div id="reviewBox" class="review"></div>
+
+      <div class="btn-row">
+        <button class="btn" id="retryBtn">Try again</button>
+        <button class="btn ghost" id="homeBtn">Home</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {m:"Module 1", t:"gram", q:"She usually ___ to school by bus, but today she ___ a bike.",
+   o:["goes / is riding","is going / rides","go / ride","went / is riding"], a:0,
+   e:"usually → Present Simple (goes), today → Present Continuous (is riding)."},
+  {m:"Module 1", t:"lex", q:"A person who is always busy and active has a ___ lifestyle.",
+   o:["healthy","active","boring","quiet"], a:1,
+   e:"active lifestyle — активный образ жизни."},
+  {m:"Module 1", t:"gram", q:"Look! The cat ___ on the sofa again.",
+   o:["sleeps","is sleeping","sleep","slept"], a:1,
+   e:"Look! — маркер Present Continuous."},
+  {m:"Module 1", t:"lex", q:"You should eat more fruit and vegetables to stay ___.",
+   o:["fit","fat","lazy","sick"], a:0,
+   e:"stay fit — оставаться в форме."},
+
+  {m:"Module 2", t:"gram", q:"I ___ my homework when the phone ___.",
+   o:["did / rang","was doing / rang","did / was ringing","was doing / was ringing"], a:1,
+   e:"Действие в процессе (Past Continuous) + короткое событие (Past Simple)."},
+  {m:"Module 2", t:"lex", q:"A story about imaginary people and events is called ___.",
+   o:["fiction","non-fiction","a textbook","a dictionary"], a:0,
+   e:"fiction — художественная литература."},
+  {m:"Module 2", t:"gram", q:"They ___ to the cinema last night.",
+   o:["go","went","are going","have gone"], a:1,
+   e:"last night — Past Simple."},
+  {m:"Module 2", t:"lex", q:"The main character of a book is called the ___.",
+   o:["author","plot","protagonist","title"], a:2,
+   e:"protagonist — главный герой."},
+
+  {m:"Module 3", t:"gram", q:"This is the girl ___ won the competition.",
+   o:["which","who","whom","whose"], a:1,
+   e:"who — для людей в роли подлежащего."},
+  {m:"Module 3", t:"lex", q:"A hobby where you make things with your hands is called ___.",
+   o:["crafts","sports","music","cooking"], a:0,
+   e:"crafts — рукоделие."},
+  {m:"Module 3", t:"gram", q:"The book ___ I bought yesterday is very interesting.",
+   o:["who","which","whose","where"], a:1,
+   e:"which — для предметов."},
+  {m:"Module 3", t:"lex", q:"He is keen ___ playing football.",
+   o:["on","in","at","for"], a:0,
+   e:"be keen on — увлекаться чем-то."},
+
+  {m:"Module 4", t:"gram", q:"I ___ never ___ to London.",
+   o:["have / been","has / been","did / go","was / going"], a:0,
+   e:"Present Perfect: have + been (never перед причастием)."},
+  {m:"Module 4", t:"lex", q:"A newspaper that comes out every day is a ___.",
+   o:["daily","weekly","monthly","annual"], a:0,
+   e:"daily — ежедневная газета."},
+  {m:"Module 4", t:"gram", q:"She ___ just ___ her report.",
+   o:["has / finished","have / finished","did / finish","is / finishing"], a:0,
+   e:"just — маркер Present Perfect, she → has."},
+  {m:"Module 4", t:"lex", q:"The title of a newspaper article is called the ___.",
+   o:["headline","column","editor","issue"], a:0,
+   e:"headline — заголовок."},
+
+  {m:"Module 5", t:"gram", q:"This computer is ___ than the old one.",
+   o:["fast","faster","the fastest","more fast"], a:1,
+   e:"Сравнительная степень: faster than."},
+  {m:"Module 5", t:"lex", q:"A small device you can carry and use for calls is a ___.",
+   o:["laptop","smartphone","printer","scanner"], a:1,
+   e:"smartphone — смартфон."},
+  {m:"Module 5", t:"gram", q:"She is ___ intelligent student in the class.",
+   o:["more","the most","most","much"], a:1,
+   e:"Превосходная степень: the most intelligent."},
+  {m:"Module 5", t:"lex", q:"You need to ___ the file before sending it.",
+   o:["attach","delete","print","scan"], a:0,
+   e:"attach a file — прикрепить файл."},
+
+  {m:"Module 6", t:"gram", q:"You ___ wear a helmet when you ride a bike. It's the law.",
+   o:["must","might","could","would"], a:0,
+   e:"must — обязанность, закон."},
+  {m:"Module 6", t:"lex", q:"A place where films are shown is a ___.",
+   o:["theatre","cinema","museum","gallery"], a:1,
+   e:"cinema — кинотеатр."},
+  {m:"Module 6", t:"gram", q:"You ___ park here. It's forbidden.",
+   o:["mustn't","don't have to","needn't","shouldn't"], a:0,
+   e:"mustn't — строгий запрет."},
+  {m:"Module 6", t:"lex", q:"The actors perform on a ___.",
+   o:["screen","stage","screenplay","audience"], a:1,
+   e:"stage — сцена."},
+
+  {m:"Module 7", t:"gram", q:"The Mona Lisa ___ by Leonardo da Vinci.",
+   o:["painted","was painted","is painting","has painted"], a:1,
+   e:"Passive Voice: was + painted."},
+  {m:"Module 7", t:"lex", q:"A person who writes music is a ___.",
+   o:["composer","painter","writer","scientist"], a:0,
+   e:"composer — композитор."},
+  {m:"Module 7", t:"gram", q:"English ___ in many countries around the world.",
+   o:["speaks","is spoken","spoke","is speaking"], a:1,
+   e:"Passive: is spoken."},
+  {m:"Module 7", t:"lex", q:"He is famous ___ his paintings.",
+   o:["for","of","with","at"], a:0,
+   e:"famous for — известен чем-то."},
+
+  {m:"Module 8", t:"gram", q:"He said: «I am tired.» → He said that he ___ tired.",
+   o:["is","was","were","be"], a:1,
+   e:"В косвенной речи am → was."},
+  {m:"Module 8", t:"lex", q:"We should ___ rubbish to protect the environment.",
+   o:["recycle","throw","burn","bury"], a:0,
+   e:"recycle rubbish — перерабатывать мусор."},
+  {m:"Module 8", t:"gram", q:"She asked me: «Where do you live?» → She asked me where I ___.",
+   o:["live","lived","am living","will live"], a:1,
+   e:"Сдвиг времён: do you live → I lived."},
+  {m:"Module 8", t:"lex", q:"Air ___ is a serious problem in big cities.",
+   o:["pollution","protection","recycling","nature"], a:0,
+   e:"air pollution — загрязнение воздуха."},
+
+  {m:"Module 9", t:"gram", q:"If I ___ more money, I would buy a new phone.",
+   o:["have","had","will have","would have"], a:1,
+   e:"Second Conditional: If + Past Simple, would + V."},
+  {m:"Module 9", t:"lex", q:"A reduction in price is called a ___.",
+   o:["discount","receipt","refund","bargain"], a:0,
+   e:"discount — скидка."},
+  {m:"Module 9", t:"gram", q:"If you heat ice, it ___.",
+   o:["melts","would melt","melted","will melting"], a:0,
+   e:"Zero Conditional: If + Present Simple, Present Simple."},
+  {m:"Module 9", t:"lex", q:"You get a ___ after you pay for something.",
+   o:["receipt","discount","sale","cash"], a:0,
+   e:"receipt — чек."},
+
+  {m:"Module 10", t:"gram", q:"There isn't ___ milk in the fridge.",
+   o:["many","much","a few","some"], a:1,
+   e:"much — с неисчисляемыми в отрицаниях."},
+  {m:"Module 10", t:"lex", q:"A small amount of food between main meals is a ___.",
+   o:["snack","meal","dish","course"], a:0,
+   e:"snack — перекус."},
+  {m:"Module 10", t:"gram", q:"How ___ eggs do we need?",
+   o:["much","many","a lot","little"], a:1,
+   e:"many — с исчисляемыми."},
+  {m:"Module 10", t:"lex", q:"Food that is good for your health is ___.",
+   o:["junk food","healthy food","fast food","processed food"], a:1,
+   e:"healthy food — здоровая еда."},
+
+  {m:"Module 11", t:"gram", q:"Look at those clouds! It ___ rain.",
+   o:["will","is going to","goes","would"], a:1,
+   e:"Предсказание по видимому признаку: be going to."},
+  {m:"Module 11", t:"lex", q:"A place where you can stay overnight while travelling is a ___.",
+   o:["hotel","station","airport","museum"], a:0,
+   e:"hotel — отель."},
+  {m:"Module 11", t:"gram", q:"I think he ___ come tomorrow.",
+   o:["will","is going to","comes","came"], a:0,
+   e:"Спонтанное решение/мнение: will."},
+  {m:"Module 11", t:"lex", q:"You need a ___ to travel to another country.",
+   o:["passport","ticket","luggage","map"], a:0,
+   e:"passport — паспорт."},
+
+  {m:"Module 12", t:"gram", q:"By the time we arrived, the film ___.",
+   o:["started","had started","has started","was starting"], a:1,
+   e:"Past Perfect: действие до другого прошлого."},
+  {m:"Module 12", t:"lex", q:"A person who studies at school is a ___.",
+   o:["teacher","student","principal","librarian"], a:1,
+   e:"student — ученик."},
+  {m:"Module 12", t:"gram", q:"She ___ English for five years.",
+   o:["learns","is learning","has been learning","learned"], a:2,
+   e:"Present Perfect Continuous: for five years."},
+  {m:"Module 12", t:"lex", q:"A subject where you study numbers and shapes is ___.",
+   o:["History","Maths","Biology","Art"], a:1,
+   e:"Maths — математика."}
+];
+
+const $ = id => document.getElementById(id);
+const screens = {start:$("screenStart"), quiz:$("screenQuiz"), result:$("screenResult")};
+
+let order = [], idx = 0, answers = [], locked = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function show(name){
+  Object.values(screens).forEach(s=>s.classList.remove("active"));
+  screens[name].classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startQuiz(){
+  order = shuffle(QUESTIONS);
+  idx = 0; answers = []; locked = false;
+  $("progressWrap").style.display = "block";
+  $("badge").textContent = order.length + " questions";
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  locked = false;
+  const q = order[idx];
+  $("qTag").textContent = (q.t === "gram" ? "Grammar" : "Vocabulary") + " · " + q.m;
+  $("qTag").className = "q-tag" + (q.t === "lex" ? " lex" : "");
+  $("qNum").textContent = (idx+1) + " / " + order.length;
+  $("qText").textContent = q.q;
+
+  const box = $("options");
+  box.innerHTML = "";
+  const letters = ["A","B","C","D"];
+  q.o.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="key">${letters[i]}</span><span>${opt}</span>`;
+    b.addEventListener("click", ()=>choose(i));
+    box.appendChild(b);
+  });
+
+  $("feedback").className = "feedback";
+  $("feedback").innerHTML = "";
+  $("nextRow").style.display = "none";
+  updateProgress();
+}
+
+function choose(i){
+  if(locked) return;
+  locked = true;
+  const q = order[idx];
+  const correct = i === q.a;
+  answers.push({q, chosen:i, correct});
+
+  document.querySelectorAll(".opt").forEach((el,k)=>{
+    el.classList.add("locked");
+    if(k === q.a) el.classList.add("correct");
+    if(k === i && !correct) el.classList.add("wrong");
+  });
+
+  const fb = $("feedback");
+  fb.className = "feedback show " + (correct ? "ok" : "no");
+  fb.innerHTML = correct
+    ? `<b>✅ Correct!</b> ${q.e}`
+    : `<b>❌ Wrong.</b> Correct answer: <b>${q.o[q.a]}</b>.<br>${q.e}`;
+
+  $("nextRow").style.display = "flex";
+  $("nextBtn").textContent = (idx === order.length-1) ? "Show result →" : "Next →";
+  updateProgress();
+}
+
+function nextQuestion(){
+  idx++;
+  if(idx >= order.length) showResult();
+  else renderQuestion();
+}
+
+function updateProgress(){
+  const total = order.length;
+  const done = idx + (locked ? 1 : 0);
+  const pct = Math.round(done / total * 100);
+  $("progressFill").style.width = pct + "%";
+  $("progressPercent").textContent = pct + "%";
+  $("progressLabel").textContent = `Question ${idx+1} / ${total}`;
+}
+
+function showResult(){
+  $("progressWrap").style.display = "none";
+  show("result");
+
+  const total = answers.length;
+  const correct = answers.filter(a=>a.correct).length;
+  const wrong = total - correct;
+  const pct = Math.round(correct / total * 100);
+
+  $("statCorrect").textContent = correct;
+  $("statWrong").textContent = wrong;
+  $("statTotal").textContent = total;
+  $("scoreText").textContent = pct + "%";
+  $("scoreRing").style.setProperty("--deg", (pct*3.6) + "deg");
+
+  let title, msg, stickers;
+  if(pct >= 90){ title = "Great job!"; msg = "You really remember the 7th grade material. Move on!"; stickers = "🏆 ✨ 🎉"; }
+  else if(pct >= 75){ title = "Good!"; msg = "Solid base. Review the topics with mistakes and it'll be even better."; stickers = "👍 😊 ✨"; }
+  else if(pct >= 60){ title = "Not bad"; msg = "You know the basics, but there are gaps. Review the marked topics."; stickers = "🙂 📖 ✏️"; }
+  else if(pct >= 40){ title = "Review needed"; msg = "Many topics are forgotten. Go through the modules again, especially grammar."; stickers = "⚠️ 📚 🔁"; }
+  else { title = "Needs work"; msg = "Start with grammar: tenses and modal verbs."; stickers = "📚 💪 🧠"; }
+
+  $("resultStickers").textContent = stickers;
+  $("resultTitle").textContent = title;
+  $("resultMsg").textContent = msg;
+
+  const reviewBox = $("reviewBox");
+  reviewBox.innerHTML = "";
+  const wrongs = answers.filter(a=>!a.correct);
+
+  if(wrongs.length === 0){
+    reviewBox.innerHTML = `<div class="perfect">🎉 No mistakes — seriously, impressive.</div>`;
+  } else {
+    const h = document.createElement("h3");
+    h.textContent = "Review these:";
+    reviewBox.appendChild(h);
+    wrongs.forEach((w,i)=>{
+      const div = document.createElement("div");
+      div.className = "review-item";
+      div.style.animationDelay = (i*0.05) + "s";
+      div.innerHTML = `
+        <div class="q">${w.q.q}</div>
+        <div class="your">Your answer: ${w.q.o[w.chosen]}</div>
+        <div class="ans">Correct: ${w.q.o[w.q.a]}</div>
+        <div style="color:var(--muted);margin-top:6px">${w.q.e}</div>
+      `;
+      reviewBox.appendChild(div);
+    });
+  }
+
+  if(pct >= 80) confetti();
+}
+
+function confetti(){
+  const colors = ["#5eead4","#a78bfa","#f9a8d4","#6ee7b7","#fde68a"];
+  for(let i=0;i<60;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.top = "-20px";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (2 + Math.random()*2) + "s";
+    c.style.animationDelay = (Math.random()*0.8) + "s";
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 5000);
+  }
+}
+
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("retryBtn").addEventListener("click", ()=>{ $("progressWrap").style.display="none"; startQuiz(); });
+$("homeBtn").addEventListener("click", ()=>{ $("progressWrap").style.display="none"; show("start"); });
+
+document.addEventListener("keydown", e=>{
+  if(!screens.quiz.classList.contains("active")) return;
+  if(["1","2","3","4"].includes(e.key)){
+    const btns = document.querySelectorAll(".opt");
+    const i = +e.key - 1;
+    if(btns[i] && !locked) btns[i].click();
+  }
+  if(e.key === "Enter" && locked) $("nextBtn").click();
+});
+</script>
+</body>
+</html>
