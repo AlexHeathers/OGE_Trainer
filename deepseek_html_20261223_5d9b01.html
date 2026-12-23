@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pip the Star</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #1b2a5e 0%, #2e4a8f 40%, #6a8fd8 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin: 10px 0 5px;
+    text-shadow: 0 0 15px #ffe680;
+    color: #ffe680;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    opacity: .8;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .book {
+    width: 100%;
+    max-width: 720px;
+    background: #fffdf5;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    padding: 28px;
+    color: #2b2b3d;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .illustration {
+    width: 100%;
+    height: 260px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf2ff;
+    overflow: hidden;
+  }
+
+  .illustration svg { width: 100%; height: 100%; }
+
+  .text {
+    font-size: 1.85rem;
+    line-height: 1.6;
+    min-height: 140px;
+    transition: opacity .3s;
+    font-weight: 600;
+  }
+
+  .text.fade { opacity: 0; }
+
+  .progress {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d6d6e0;
+    transition: all .3s;
+  }
+
+  .dot.active {
+    background: #ffb347;
+    transform: scale(1.35);
+    box-shadow: 0 0 12px #ffb347;
+  }
+
+  .dot.done { background: #7bd88f; }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  button {
+    flex: 1;
+    padding: 18px;
+    font-size: 1.35rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform .15s, box-shadow .15s;
+  }
+
+  button:active { transform: scale(.96); }
+
+  #prevBtn {
+    background: #e8e8f0;
+    color: #444;
+  }
+
+  #nextBtn {
+    background: linear-gradient(135deg, #ffb347, #ff8c42);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(255,140,66,.5);
+  }
+
+  button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .counter {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 1.1rem;
+    color: #888;
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 1.6rem; }
+    .text { font-size: 1.5rem; }
+    .illustration { height: 190px; }
+    button { font-size: 1.1rem; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>✨ Pip the Star ✨</h1>
+<p class="subtitle">A short story in 5 parts</p>
+
+<div class="book">
+  <div class="illustration" id="illustration"></div>
+  <div class="text" id="text"></div>
+  <div class="progress" id="progress"></div>
+  <div class="controls">
+    <button id="prevBtn">⬅ Back</button>
+    <button id="nextBtn">Next ➡</button>
+  </div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+/* ---------- STORY DATA ---------- */
+const pages = [
+  {
+    text: "Pip is a little star. He lives in the sky. One night, he sees a red kite.",
+    svg: `<svg viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#1b2a5e"/>
+      <circle cx="330" cy="50" r="28" fill="#ffe680"/>
+      <circle cx="330" cy="50" r="44" fill="#ffe680" opacity="0.25"/>
+      <polygon points="80,40 120,80 80,120 40,80" fill="#e63946"/>
+      <line x1="80" y1="120" x2="80" y2="180" stroke="#ccc" stroke-width="2"/>
+      <path d="M40,80 L120,80 M80,40 L80,120" stroke="#fff" stroke-width="1.5"/>
+      <rect y="200" width="400" height="40" fill="#0e1838"/>
+      <circle cx="40" cy="20" r="1.5" fill="#fff"/>
+      <circle cx="160" cy="30" r="1" fill="#fff"/>
+      <circle cx="240" cy="15" r="1.5" fill="#fff"/>
+      <circle cx="380" cy="100" r="1" fill="#fff"/>
+    </svg>`
+  },
+  {
+    text: "The wind stops. The kite falls down. It falls into the dark forest.",
+    svg: `<svg viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#0e1838"/>
+      <rect x="40" y="120" width="25" height="120" fill="#3a2a1a"/>
+      <polygon points="52,60 15,140 90,140" fill="#1d5c2e"/>
+      <rect x="180" y="100" width="22" height="140" fill="#3a2a1a"/>
+      <polygon points="191,40 150,120 232,120" fill="#1d5c2e"/>
+      <rect x="320" y="130" width="20" height="110" fill="#3a2a1a"/>
+      <polygon points="330,70 295,145 365,145" fill="#1d5c2e"/>
+      <polygon points="200,150 220,170 200,190 180,170" fill="#e63946"/>
+      <line x1="200" y1="190" x2="200" y2="215" stroke="#ccc" stroke-width="2"/>
+    </svg>`
+  },
+  {
+    text: "Pip flies down. He is small, but he is bright. He lights the forest.",
+    svg: `<svg viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#0e1838"/>
+      <rect x="40" y="120" width="25" height="120" fill="#3a2a1a"/>
+      <polygon points="52,60 15,140 90,140" fill="#1d5c2e"/>
+      <rect x="180" y="100" width="22" height="140" fill="#3a2a1a"/>
+      <polygon points="191,40 150,120 232,120" fill="#1d5c2e"/>
+      <rect x="320" y="130" width="20" height="110" fill="#3a2a1a"/>
+      <polygon points="330,70 295,145 365,145" fill="#1d5c2e"/>
+      <circle cx="200" cy="180" r="18" fill="#ffe680"/>
+      <circle cx="200" cy="180" r="45" fill="#ffe680" opacity="0.22"/>
+      <circle cx="193" cy="176" r="2.5" fill="#333"/>
+      <circle cx="207" cy="176" r="2.5" fill="#333"/>
+      <path d="M193,187 Q200,195 207,187" stroke="#333" stroke-width="2" fill="none"/>
+    </svg>`
+  },
+  {
+    text: "Pip pushes the kite. The kite is free! It flies up into the sky.",
+    svg: `<svg viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#1b2a5e"/>
+      <polygon points="170,60 210,95 170,130 130,95" fill="#e63946"/>
+      <line x1="170" y1="130" x2="170" y2="190" stroke="#ccc" stroke-width="2"/>
+      <path d="M170,150 L160,160 M170,165 L180,175 M170,180 L160,190" stroke="#ffb347" stroke-width="3"/>
+      <circle cx="240" cy="120" r="16" fill="#ffe680"/>
+      <circle cx="240" cy="120" r="38" fill="#ffe680" opacity="0.25"/>
+      <circle cx="234" cy="116" r="2" fill="#333"/>
+      <circle cx="246" cy="116" r="2" fill="#333"/>
+      <path d="M234,126 Q240,133 246,126" stroke="#333" stroke-width="2" fill="none"/>
+      <circle cx="340" cy="40" r="1.5" fill="#fff"/>
+      <circle cx="60" cy="30" r="1.5" fill="#fff"/>
+      <circle cx="300" cy="180" r="1" fill="#fff"/>
+      <circle cx="90" cy="200" r="1" fill="#fff"/>
+    </svg>`
+  },
+  {
+    text: "The kite goes to a boy. The boy is happy. \"Thank you, Pip!\" he says. Pip is happy too. The end. 🌟",
+    svg: `<svg viewBox="0 0 400 240">
+      <rect width="400" height="240" fill="#1b2a5e"/>
+      <rect x="220" y="90" width="110" height="150" fill="#2a3a6e"/>
+      <polygon points="275,40 210,90 340,90" fill="#e63946"/>
+      <rect x="250" y="130" width="40" height="45" fill="#ffe680"/>
+      <circle cx="270" cy="150" r="14" fill="#f4c7a1"/>
+      <circle cx="265" cy="147" r="2" fill="#333"/>
+      <circle cx="275" cy="147" r="2" fill="#333"/>
+      <path d="M263,155 Q270,164 277,155" stroke="#333" stroke-width="2" fill="none"/>
+      <polygon points="90,60 130,95 90,130 50,95" fill="#e63946"/>
+      <line x1="90" y1="130" x2="90" y2="190" stroke="#ccc" stroke-width="2"/>
+      <circle cx="170" cy="70" r="14" fill="#ffe680"/>
+      <circle cx="170" cy="70" r="34" fill="#ffe680" opacity="0.25"/>
+      <circle cx="165" cy="66" r="2" fill="#333"/>
+      <circle cx="175" cy="66" r="2" fill="#333"/>
+      <path d="M165,75 Q170,81 175,75" stroke="#333" stroke-width="2" fill="none"/>
+      <circle cx="40" cy="30" r="1.5" fill="#fff"/>
+      <circle cx="360" cy="40" r="1.5" fill="#fff"/>
+      <circle cx="200" cy="20" r="1" fill="#fff"/>
+      <circle cx="380" cy="180" r="1" fill="#fff"/>
+    </svg>`
+  }
+];
+
+/* ---------- LOGIC ---------- */
+let current = 0;
+const textEl = document.getElementById('text');
+const illEl = document.getElementById('illustration');
+const progressEl = document.getElementById('progress');
+const counterEl = document.getElementById('counter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+pages.forEach(() => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  progressEl.appendChild(d);
+});
+const dots = document.querySelectorAll('.dot');
+
+function render() {
+  textEl.classList.add('fade');
+  setTimeout(() => {
+    textEl.textContent = pages[current].text;
+    illEl.innerHTML = pages[current].svg;
+    textEl.classList.remove('fade');
+  }, 150);
+
+  dots.forEach((d, i) => {
+    d.className = 'dot' + (i === current ? ' active' : i < current ? ' done' : '');
+  });
+
+  counterEl.textContent = `Page ${current + 1} of ${pages.length}`;
+  prevBtn.disabled = current === 0;
+  nextBtn.textContent = current === pages.length - 1 ? '🔄 Read again' : 'Next ➡';
+}
+
+prevBtn.addEventListener('click', () => {
+  if (current > 0) { current--; render(); }
+});
+
+nextBtn.addEventListener('click', () => {
+  if (current < pages.length - 1) current++;
+  else current = 0;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
